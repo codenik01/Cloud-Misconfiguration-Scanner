@@ -1,4 +1,4 @@
-// cloud-scanner.go
+
 package main
 
 import (
@@ -388,16 +388,16 @@ func (s *Scanner) GenerateReport() {
 	data, _ := json.MarshalIndent(report, "", "  ")
 	err := os.WriteFile(reportFile, data, 0644)
 	if err != nil {
-		fmt.Printf("❌ Failed to write report: %v\n", err)
+		fmt.Printf(" Failed to write report: %v\n", err)
 		return
 	}
 
 	fmt.Printf("\n💾 Detailed report saved: %s\n", reportFile)
 
 	if counts.High > 0 {
-		fmt.Println(red(fmt.Sprintf("⚠️  ACTION REQUIRED: %d HIGH severity issues found!", counts.High)))
+		fmt.Println(red(fmt.Sprintf("ACTION REQUIRED: %d HIGH severity issues found!", counts.High)))
 	} else {
-		fmt.Println(green("✅ No critical misconfigurations detected!"))
+		fmt.Println(green(" No critical misconfigurations detected!"))
 	}
 }
 
